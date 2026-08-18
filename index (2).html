@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estate CRM — Real Estate Client Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🏘️</span>
+      <span class="title">Estate CRM</span>
+    </div>
+    <div class="nav" id="nav">
+      <!-- nav buttons injected by JS -->
+    </div>
+    <div class="account" id="account">
+      <!-- account info injected by JS -->
+    </div>
+  </header>
+
+  <main id="app" class="app">
+    <!-- Splash / sign-in -->
+    <section id="view-splash" class="view active">
+      <div class="splash">
+        <h1>Manage your real estate clients — backed by your own Google Drive.</h1>
+        <p>No server. No database. Your data stays in your Google Drive as JSON files you can open, export, and own.</p>
+        <button class="btn primary big" id="btn-signin">Sign in with Google</button>
+        <p class="hint">Broker signs in to manage clients & properties. Clients sign in to see their own info.</p>
+      </div>
+    </section>
+
+    <!-- Broker: Dashboard -->
+    <section id="view-dashboard" class="view">
+      <h2>Dashboard</h2>
+      <div class="cards" id="dash-cards"></div>
+    </section>
+
+    <!-- Broker: Clients -->
+    <section id="view-clients" class="view">
+      <div class="toolbar">
+        <h2>Clients</h2>
+        <input type="search" id="client-search" placeholder="Search clients…" class="search" />
+        <button class="btn primary" id="btn-add-client">+ Add client</button>
+      </div>
+      <div class="tablewrap">
+        <table id="clients-table">
+          <thead><tr>
+            <th>Name</th><th>Phone</th><th>Budget</th><th>Requirement</th><th>Status</th><th>Email (Google)</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Broker: Properties -->
+    <section id="view-properties" class="view">
+      <div class="toolbar">
+        <h2>Properties</h2>
+        <input type="search" id="prop-search" placeholder="Search properties…" class="search" />
+        <button class="btn primary" id="btn-add-prop">+ Add property</button>
+      </div>
+      <div class="grid" id="props-grid"></div>
+    </section>
+
+    <!-- Broker: Assignments -->
+    <section id="view-assignments" class="view">
+      <h2>Assign properties to clients</h2>
+      <div class="assign-layout">
+        <div>
+          <label>Select a client</label>
+          <select id="assign-client" class="select"></select>
+        </div>
+        <div id="assign-results"></div>
+      </div>
+    </section>
+
+    <!-- Client mode -->
+    <section id="view-client" class="view">
+      <h2>My details</h2>
+      <div id="client-card" class="client-card"></div>
+      <h3>Properties shown to me</h3>
+      <div class="grid" id="client-props-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button class="btn ghost icon" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- App -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
